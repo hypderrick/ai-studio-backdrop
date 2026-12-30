@@ -56,10 +56,17 @@
       this.activeScene = num;
       this.cycleElapsed = 0;
 
+      const rootEl = document.getElementById('studio-root');
+      if (rootEl) rootEl.classList.toggle('scene-3-exact', num === 3);
+
       Object.keys(this.sceneEls).forEach((k) => {
         const el = this.sceneEls[k];
         if (el) el.classList.toggle('active', Number(k) === num);
       });
+
+      if (this.scenes[3] && typeof this.scenes[3].setActive === 'function') {
+        this.scenes[3].setActive(num === 3);
+      }
 
       this.store.update({ activeScene: num });
 
@@ -67,13 +74,13 @@
       requestAnimationFrame(() => {
         const sc = this.scenes[num];
         if (sc && typeof sc.resize === 'function') sc.resize();
-        this.cursorEngine.setSceneProvider(sc);
+        this.cursorEngine.setSceneProvider(num === 3 ? null : sc);
       });
 
       if (immediate) {
         const sc = this.scenes[num];
         if (sc && typeof sc.resize === 'function') sc.resize();
-        this.cursorEngine.setSceneProvider(sc);
+        this.cursorEngine.setSceneProvider(num === 3 ? null : sc);
       }
     }
 
@@ -103,9 +110,11 @@
         currentScene.render(now);
       }
 
-      // Update & render Swarm Cursor Engine
-      this.cursorEngine.update(dt, now);
-      this.cursorEngine.render();
+      // Update & render generic Swarm Cursor Engine (Scene 3 uses its own exact 28-cursor Swarm SVG)
+      if (this.activeScene !== 3) {
+        this.cursorEngine.update(dt, now);
+        this.cursorEngine.render();
+      }
 
       // Update header telemetry pulse & clock
       this.hud.update(dt, now);

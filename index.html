@@ -143,16 +143,13 @@
         </div>
       </section>
 
-      <!-- Scene 3: Multi-Agent Black-Gold Auto Video Editor (Reference Studio Edition) -->
+      <!-- Scene 3: Exact Migrated Black-Gold Multi-Cursor Auto Video Editor -->
       <section class="scene-layer" id="scene-3" data-scene="3">
-        <div class="nle-ref-stage" id="nle-monitor-drop">
-          <!-- Central 16:9 Preview Viewport positioned inside the reference player bounds -->
-          <div class="nle-ref-player-slot" id="nle-ref-player-slot">
-            <video id="nle-user-video" class="nle-user-video" muted loop playsinline></video>
-            <canvas id="nle-preview-canvas" class="nle-preview-canvas"></canvas>
-          </div>
-          <!-- Full-frame High-DPI Black-Gold NLE Studio Canvas (Media Bin, Arch A+B, JSON Patch, Inspector, Transport, 11-Track 268-Element Timeline) -->
-          <canvas id="nle-studio-canvas" class="nle-studio-canvas"></canvas>
+        <div class="nle-exact-stage" id="nle-monitor-drop">
+          <img class="nle-workspace-bg" src="./assets/nle/workspace.png" alt="黑金剪辑工作台" />
+          <video id="nle-user-video" class="nle-exact-player" src="./assets/nle/player.mp4" muted loop playsinline autoplay preload="auto"></video>
+          <svg id="nle-workbench-svg" class="nle-exact-svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1920 1016"></svg>
+          <svg id="nle-swarm-svg" class="nle-exact-svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1920 1016"></svg>
         </div>
       </section>
 
@@ -286,6 +283,7 @@
   <!-- Modular Offline-Safe Scripts (Works directly on file:// and http://) -->
   <script defer src="./js/store.js"></script>
   <script defer src="./js/cursors.js"></script>
+  <script defer src="./assets/nle/workbench-data.js"></script>
   <script defer src="./js/scenes/scene1-mindmap.js"></script>
   <script defer src="./js/scenes/scene2-command-os.js"></script>
   <script defer src="./js/scenes/scene3-video-editor.js"></script>
