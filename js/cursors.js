@@ -23,7 +23,8 @@
     { name: 'OpenClaw',   color: '#FF6B6B', bg: 'rgba(36, 12, 12, 0.92)' },
     { name: 'GLM',        color: '#67E8F9', bg: 'rgba(8, 26, 32, 0.92)' },
     { name: 'Doubao',     color: '#F472B6', bg: 'rgba(36, 12, 26, 0.92)' },
-    { name: 'V0',         color: '#FDE047', bg: 'rgba(32, 28, 8, 0.92)' }
+    { name: 'Trae',       color: '#CDA6F2', bg: 'rgba(26, 16, 36, 0.92)' },
+    { name: 'Qoder',      color: '#77DBF1', bg: 'rgba(8, 26, 32, 0.92)' }
   ];
 
   function easeInOutCubic(t) {

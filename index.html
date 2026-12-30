@@ -143,89 +143,16 @@
         </div>
       </section>
 
-      <!-- Scene 3: Multi-Agent Black-Gold Auto Video Editor -->
+      <!-- Scene 3: Multi-Agent Black-Gold Auto Video Editor (Reference Studio Edition) -->
       <section class="scene-layer" id="scene-3" data-scene="3">
-        <div class="nle-layout">
-          <div class="nle-upper">
-            <!-- Left: Media Bin + Routing/JSON Patch -->
-            <div class="nle-col-left">
-              <div class="panel nle-bin-panel">
-                <div class="panel-header">
-                  <span class="panel-title">动态素材库 · MEDIA BIN</span>
-                  <span class="panel-badge" id="nle-bin-count">8 CLIPS</span>
-                </div>
-                <div class="nle-bin-grid" id="nle-bin-grid"></div>
-              </div>
-              <div class="panel nle-patch-panel">
-                <div class="panel-header">
-                  <span class="panel-title">路由节点 &amp; JSON PATCH</span>
-                  <span class="panel-badge gold">LIVE SYNC</span>
-                </div>
-                <div class="nle-route-bar" id="nle-route-bar">
-                  <span class="route-node active">INGEST</span>
-                  <span class="route-arrow">→</span>
-                  <span class="route-node active">CUT-AI</span>
-                  <span class="route-arrow">→</span>
-                  <span class="route-node">MOTION</span>
-                  <span class="route-arrow">→</span>
-                  <span class="route-node">MASTER</span>
-                </div>
-                <pre class="nle-json-stream" id="nle-json-stream"></pre>
-              </div>
-            </div>
-
-            <!-- Center: Program Monitor -->
-            <div class="panel nle-monitor-panel" id="nle-monitor-drop">
-              <div class="panel-header">
-                <span class="panel-title">PROGRAM MONITOR · 4K 60FPS MASTER</span>
-                <div class="panel-header-right">
-                  <span class="nle-timecode" id="nle-timecode">00:00:00:00</span>
-                  <span class="panel-badge gold" id="nle-cycle-badge">AUTO EDIT #01</span>
-                </div>
-              </div>
-              <div class="nle-viewport">
-                <video id="nle-user-video" class="nle-user-video" muted loop playsinline></video>
-                <canvas id="nle-preview-canvas" class="nle-preview-canvas"></canvas>
-                <div class="nle-monitor-hud">
-                  <span class="mon-tag" id="nle-source-tag">RENDER: BLACK-GOLD KINETIC GRAPH</span>
-                  <span class="mon-tag">REC.709 · GOLD LUT</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right: Bézier Keyframe Curve + 12-Ch Audio Levels -->
-            <div class="nle-col-right">
-              <div class="panel nle-bezier-panel">
-                <div class="panel-header">
-                  <span class="panel-title">贝塞尔关键帧曲线 · EASING</span>
-                  <span class="panel-badge" id="nle-bezier-readout">0.24, 0.92</span>
-                </div>
-                <canvas id="nle-bezier-canvas" class="panel-canvas"></canvas>
-              </div>
-              <div class="panel nle-audio-panel">
-                <div class="panel-header">
-                  <span class="panel-title">12 声道主控电平 · dBFS</span>
-                  <span class="panel-badge gold">-6.2 dB</span>
-                </div>
-                <canvas id="nle-audio-canvas" class="panel-canvas"></canvas>
-              </div>
-            </div>
+        <div class="nle-ref-stage" id="nle-monitor-drop">
+          <!-- Central 16:9 Preview Viewport positioned inside the reference player bounds -->
+          <div class="nle-ref-player-slot" id="nle-ref-player-slot">
+            <video id="nle-user-video" class="nle-user-video" muted loop playsinline></video>
+            <canvas id="nle-preview-canvas" class="nle-preview-canvas"></canvas>
           </div>
-
-          <!-- Lower: 11-Track Champagne-Gold Timeline -->
-          <div class="panel nle-timeline-panel">
-            <div class="panel-header">
-              <span class="panel-title">11 轨全自动时间线 · MULTI-TRACK TIMELINE</span>
-              <div class="panel-header-right">
-                <span class="mini-stat">进度 <b id="nle-fill-pct">0%</b></span>
-                <span class="mini-stat">片段 <b id="nle-clip-total">0</b></span>
-                <span class="panel-badge gold" id="nle-phase-badge">选素材铺轨中</span>
-              </div>
-            </div>
-            <div class="nle-timeline-body">
-              <canvas id="nle-timeline-canvas" class="panel-canvas"></canvas>
-            </div>
-          </div>
+          <!-- Full-frame High-DPI Black-Gold NLE Studio Canvas (Media Bin, Arch A+B, JSON Patch, Inspector, Transport, 11-Track 268-Element Timeline) -->
+          <canvas id="nle-studio-canvas" class="nle-studio-canvas"></canvas>
         </div>
       </section>
 
